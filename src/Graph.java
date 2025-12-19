@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.Set;
 
 public interface Graph<T> {
-    public void addVertx(T vertex);
+    public void addVertex(T vertex);
     public void removeVertex(T vertex);
     public boolean containsVertex(T vertex);
     public Set<T> getAllVertices();
@@ -17,5 +17,6 @@ public interface Graph<T> {
 
     public int vertexCount();
     public int edgeCount();
+    public void printGraph();
 
 }

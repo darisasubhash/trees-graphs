@@ -3,29 +3,50 @@
 public class Main {
     public static void main(String[] args) {
 
-        BinarySearchTree<Integer> tree=new BinarySearchTree<>();
-        tree.insert(20);
-        tree.insert(40);
-        tree.insert(25);
-        tree.insert(26);
-        tree.insert(35);
-        tree.insert(90);
-        tree.insert(65);
-        tree.insert(82);
+        GraphImplementation<String> graph = new GraphImplementation<>(false);
 
-        System.out.print("Inorder: ");
-        tree.inorder();
 
-        System.out.print("Preorder: ");
-        tree.preorder();
+        graph.addVertex("A");
+        graph.addVertex("B");
+        graph.addVertex("C");
+        graph.addVertex("D");
+        graph.addVertex("E");
 
-        System.out.print("Postorder: ");
-        tree.postorder();
+        graph.addEdge("A", "B");
+        graph.addEdge("A", "C");
+        graph.addEdge("B", "D");
+        graph.addEdge("C", "E");
 
-        System.out.println("Search 40: " + tree.search(40));
-        System.out.println("Search 100: " + tree.search(100));
-        System.out.println("Search 30: " + tree.search(30));
 
+        System.out.println("Graph structure:");
+        graph.printGraph();
+
+
+        System.out.print("\nBredthFirstSearch from A: ");
+        graph.breadthFirstSearch("A");
+
+
+        System.out.print("\nDepthFirstSearch from A: ");
+        graph.depthFirstSearch("A");
+
+
+        System.out.println("\n\nVertex count: " + graph.vertexCount());
+        System.out.println("Edge count: " + graph.edgeCount());
+
+
+        System.out.println("\nContains vertex C: " + graph.containsVertex("C"));
+        System.out.println("Contains edge A-B: " + graph.conatinsEdge("A", "B"));
+
+
+        System.out.println("\nNeighbors of A: " + graph.getNeighbours("A"));
+
+
+
+        graph.deleteEdge("A", "B");
+        graph.removeVertex("E");
+
+        System.out.println("\nGraph after removals:");
+        graph.printGraph();
 
     }
 }
